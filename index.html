@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屬靈恩賜評量</title>
+<style>
+  :root{
+    --paper:#faf6ee;
+    --card:#ffffff;
+    --ink:#2c2a25;
+    --ink-soft:#6b665c;
+    --line:#e5ddcd;
+    --accent:#3f5bd6;
+    --accent-soft:#eef1fd;
+    --gold:#b8860b;
+    --gold-bg:#fdf6e3;
+    --green:#2f9e63;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+    line-height:1.7;
+  }
+  h1,h2,h3{font-family:"Noto Serif TC","PMingLiU","Songti TC",serif;}
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 60px;}
+  .screen{display:none;}
+  .screen.active{display:block; animation:fadein .25s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  /* ---------- 開始頁 ---------- */
+  .title-block{text-align:center; margin:28px 0 20px;}
+  .title-block h1{font-size:2rem; letter-spacing:.35em; text-indent:.35em; margin:0 0 6px;}
+  .title-block p{color:var(--ink-soft); margin:0; font-size:.95rem;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin:16px 0;
+    box-shadow:0 1px 3px rgba(60,50,30,.06);
+  }
+  .card h3{margin:0 0 10px; font-size:1.05rem;}
+  .rules{margin:0; padding-left:1.4em;}
+  .rules li{margin:8px 0;}
+  .scale-list{list-style:none; margin:10px 0 0; padding:0;}
+  .scale-list li{display:flex; align-items:center; gap:10px; margin:6px 0;}
+  .scale-num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); color:var(--accent); font-weight:700;
+  }
+  .name-row{display:flex; align-items:center; gap:10px; margin-top:4px;}
+  .name-row input{
+    flex:1; font-size:1rem; padding:10px 12px;
+    border:1px solid var(--line); border-radius:10px; background:#fffdf8;
+    font-family:inherit; color:var(--ink);
+  }
+  .btn{
+    display:inline-block; border:none; cursor:pointer;
+    font-family:inherit; font-size:1.05rem; font-weight:700;
+    padding:13px 26px; border-radius:12px;
+    background:var(--accent); color:#fff;
+    box-shadow:0 2px 6px rgba(63,91,214,.25);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn.secondary{
+    background:#fff; color:var(--ink); border:1px solid var(--line);
+    box-shadow:none; font-weight:600;
+  }
+  .btn.small{font-size:.9rem; padding:8px 16px; border-radius:10px;}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none;}
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:18px;}
+  .foot-note{text-align:center; color:var(--ink-soft); font-size:.8rem; margin-top:26px;}
+
+  /* ---------- 作答頁 ---------- */
+  .quiz-top{position:sticky; top:0; background:var(--paper); padding:10px 0 8px; z-index:5;}
+  .quiz-meta{display:flex; justify-content:space-between; align-items:baseline; font-size:.9rem; color:var(--ink-soft);}
+  .quiz-meta b{color:var(--ink); font-size:1.05rem;}
+  .progress{height:8px; background:#eee5d4; border-radius:99px; overflow:hidden; margin-top:6px;}
+  .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,#5b76e0,var(--accent)); border-radius:99px; transition:width .25s ease;}
+  .hint-line{font-size:.82rem; color:var(--ink-soft); text-align:center; margin:10px 0 4px;}
+  .q-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 24px; margin:8px 0 16px; min-height:120px;
+    box-shadow:0 1px 3px rgba(60,50,30,.06);
+  }
+  .q-num{color:var(--accent); font-weight:800; font-size:.95rem; letter-spacing:.05em;}
+  .q-text{font-size:1.22rem; font-weight:700; margin-top:6px; line-height:1.8;}
+  .opts{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    display:flex; align-items:center; gap:14px; width:100%;
+    background:#fff; border:1.5px solid var(--line); border-radius:12px;
+    padding:13px 16px; cursor:pointer; font-family:inherit; font-size:1.02rem;
+    color:var(--ink); text-align:left; touch-action:manipulation;
+    transition:border-color .12s ease, background .12s ease, transform .1s ease;
+  }
+  .sr-only{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  #img-overlay{
+    position:fixed; inset:0; z-index:50; display:none;
+    flex-direction:column; align-items:center; justify-content:flex-start;
+    gap:14px; padding:24px 16px; overflow:auto;
+    background:rgba(30,27,20,.93);
+  }
+  #img-overlay .ov-tip{color:#fff; font-size:.95rem; text-align:center; line-height:1.6;}
+  #img-overlay img{max-width:100%; height:auto; border-radius:10px; background:#fff;}
+  .opt:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .opt:active{transform:scale(.99);}
+  .opt .num{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); color:var(--accent); font-weight:800; font-size:1.05rem;
+  }
+  .opt.selected{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 2px rgba(63,91,214,.18);}
+  .opt.selected .num{background:var(--accent); color:#fff;}
+  .quiz-nav{display:flex; justify-content:space-between; align-items:center; margin-top:14px;}
+  .key-hint{font-size:.78rem; color:var(--ink-soft); text-align:center; margin-top:16px;}
+  @media (max-width:480px){ .key-hint{display:none;} }
+
+  /* ---------- 總覽頁 ---------- */
+  .grid-cells{display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:8px; margin:14px 0;}
+  .cell{
+    border:1px solid var(--line); border-radius:9px; background:#fff;
+    padding:8px 0; text-align:center; font-size:.92rem; cursor:pointer;
+    font-family:inherit; color:var(--ink-soft);
+  }
+  .cell.done{background:var(--accent-soft); border-color:#c3cdf5; color:var(--accent); font-weight:700;}
+  .cell.cur{outline:2px solid var(--accent);}
+  .grid-stat{color:var(--ink-soft); font-size:.9rem;}
+
+  /* ---------- 結果頁 ---------- */
+  .result-head{text-align:center; margin:22px 0 6px;}
+  .result-head h2{font-size:1.6rem; letter-spacing:.2em; text-indent:.2em; margin:0;}
+  .result-sub{text-align:center; color:var(--ink-soft); font-size:.9rem; margin-bottom:16px;}
+  .rep-box{
+    background:var(--gold-bg); border:1.5px solid #e7d9ac; border-radius:var(--radius);
+    padding:20px 22px; margin:16px 0;
+  }
+  .rep-box h3{margin:0 0 4px; color:var(--gold); font-size:1.1rem; letter-spacing:.1em;}
+  .rep-box .rep-note{font-size:.82rem; color:#8a7a4d; margin:0 0 12px;}
+  .rep-slot{display:flex; align-items:baseline; gap:12px; padding:9px 0; border-top:1px dashed #e2d3a6;}
+  .rep-slot:first-of-type{border-top:none;}
+  .rep-rank{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; align-self:center;
+    background:var(--gold); color:#fff; font-weight:800;
+  }
+  .rep-names{font-size:1.25rem; font-weight:800; font-family:"Noto Serif TC","PMingLiU",serif;}
+  .rep-score{color:#8a7a4d; font-size:.9rem;}
+  .rank-list{margin:18px 0;}
+  .rank-note{font-size:.82rem; color:var(--ink-soft); margin:4px 0 10px;}
+  details.gift{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin:8px 0; overflow:hidden;
+  }
+  details.gift.top{border-color:#e0cf9a; background:#fffdf4;}
+  details.gift summary{
+    padding:0; cursor:pointer; list-style:none;
+  }
+  details.gift summary::-webkit-details-marker{display:none;}
+  .g-row{display:flex; align-items:center; gap:12px; padding:12px 16px;}
+  @media (max-width:480px){
+    .g-row{gap:8px; padding:11px 12px;}
+    .g-name{min-width:0; font-size:1rem;}
+    .g-bar{min-width:36px;}
+    .g-score small{display:none;}
+  }
+  .g-rank{
+    flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:#efece4; color:var(--ink-soft); font-weight:800; font-size:.9rem;
+  }
+  details.gift.top .g-rank{background:var(--gold); color:#fff;}
+  .g-name{flex:0 0 auto; min-width:6.2em; font-weight:800; font-size:1.05rem;}
+  .g-bar{flex:1; height:12px; background:#f0ebdf; border-radius:99px; overflow:hidden;}
+  .g-bar i{display:block; height:100%; background:linear-gradient(90deg,#8fa3ea,var(--accent)); border-radius:99px;}
+  details.gift.top .g-bar i{background:linear-gradient(90deg,#e3c56b,var(--gold));}
+  .g-score{flex:0 0 auto; font-weight:800; font-variant-numeric:tabular-nums;}
+  .g-score small{color:var(--ink-soft); font-weight:400;}
+  .g-body{padding:4px 18px 16px; border-top:1px dashed var(--line); font-size:.95rem;}
+  .g-body p{margin:10px 0;}
+  .g-label{color:var(--accent); font-weight:700;}
+  .g-qs{width:100%; border-collapse:collapse; margin-top:10px; font-size:.9rem;}
+  .g-qs td{border-top:1px solid #f0ead9; padding:7px 6px; vertical-align:top;}
+  .g-qs td.qn{color:var(--ink-soft); white-space:nowrap; width:3.5em;}
+  .g-qs td.qs{text-align:right; font-weight:700; width:3em; font-variant-numeric:tabular-nums;}
+  .after-note{font-size:.88rem; color:var(--ink-soft); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:18px 0;}
+
+  /* ---------- 列印 ---------- */
+  @media print{
+    body{background:#fff;}
+    .no-print{display:none !important;}
+    .wrap{max-width:none; padding:0;}
+    details.gift{page-break-inside:avoid;}
+    .card,.rep-box,details.gift{box-shadow:none;}
+    /* 列印預設不印背景色：名次圓圈改描邊深色字、長條補框並宣告照印 */
+    .rep-rank, details.gift.top .g-rank{
+      background:none !important; color:var(--gold) !important; border:2px solid var(--gold);
+    }
+    .g-rank{background:none !important; border:1.5px solid #999;}
+    .g-bar{border:1px solid #bbb; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .g-bar i{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ 開始頁 ══════════ -->
+  <section id="scr-start" class="screen">
+    <div class="title-block">
+      <h1>恩賜評量</h1>
+      <p>共 115 題・23 種屬靈恩賜</p>
+    </div>
+
+    <div class="card">
+      <h3>作答說明</h3>
+      <ol class="rules">
+        <li>請按個人經驗，真實回答恩賜評量中的每個問題。
+          <ul class="scale-list">
+            <li><span class="scale-num">4</span>非常正確，總是如此</li>
+            <li><span class="scale-num">2</span>時常如此</li>
+            <li><span class="scale-num">1</span>偶爾如此</li>
+            <li><span class="scale-num">0</span>從來沒有這樣的經驗</li>
+          </ul>
+        </li>
+        <li>請不要以期望或在信心中作答，就自己實際的狀況回答。</li>
+        <li>請勿反覆閱讀或思考題目，每個問題在<strong>兩秒內</strong>完成作答。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>姓名（選填）</h3>
+      <div class="name-row">
+        <input id="inp-name" type="text" placeholder="填上姓名，結果頁會一併顯示" maxlength="20">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="btn-start" onclick="startQuiz()">開始作答</button>
+      <button class="btn secondary" id="btn-reset-start" onclick="resetAll()" style="display:none">重新開始</button>
+    </div>
+
+    <p class="foot-note">依教會恩賜評量手冊內容整理，供個人作答使用。<br><span id="storage-note">作答進度會自動儲存在這個瀏覽器裡，中途關閉也能續答（無痕視窗關閉後仍會清除）。</span></p>
+  </section>
+
+  <!-- ══════════ 作答頁 ══════════ -->
+  <section id="scr-quiz" class="screen">
+    <div class="quiz-top">
+      <div class="quiz-meta">
+        <span>第 <b id="q-cur">1</b> 題／共 115 題</span>
+        <span>已作答 <span id="q-done">0</span> 題</span>
+      </div>
+      <div class="progress"><i id="q-progress"></i></div>
+    </div>
+    <p class="hint-line">憑直覺作答，勿反覆思考——每題約兩秒內選出答案。</p>
+
+    <div class="q-card">
+      <div class="q-num" id="q-label">第 1 題</div>
+      <div class="q-text" id="q-text"></div>
+    </div>
+
+    <div class="opts" id="q-opts" role="radiogroup" aria-labelledby="q-text"></div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+    <div class="quiz-nav">
+      <button class="btn secondary small" id="btn-prev" onclick="prevQ()">← 上一題</button>
+      <button class="btn secondary small" onclick="openGrid()">題目總覽</button>
+      <button class="btn secondary small" id="btn-next" onclick="nextQ()">下一題 →</button>
+    </div>
+    <p class="key-hint">鍵盤快速鍵：4／2／1／0 作答，←／→ 切換題目</p>
+  </section>
+
+  <!-- ══════════ 總覽頁 ══════════ -->
+  <section id="scr-grid" class="screen">
+    <div class="title-block" style="margin-top:16px">
+      <h1 style="font-size:1.4rem">題目總覽</h1>
+      <p class="grid-stat">已作答 <span id="grid-done">0</span>／115 題，點任一題號可跳到該題。</p>
+    </div>
+    <div class="grid-cells" id="grid-cells"></div>
+    <div class="btn-row">
+      <button class="btn secondary" onclick="backToQuiz()">回到作答</button>
+      <button class="btn" id="btn-to-result" onclick="showResult()" disabled>查看結果</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 結果頁 ══════════ -->
+  <section id="scr-result" class="screen">
+    <div class="result-head">
+      <h2>恩賜評量結果</h2>
+    </div>
+    <p class="result-sub" id="result-sub"></p>
+
+    <div class="rep-box">
+      <h3>具有代表性的恩賜</h3>
+      <p class="rep-note">分數最高的前三名（分數相同的恩賜列在同一欄位）。</p>
+      <div id="rep-slots"></div>
+    </div>
+
+    <div class="rank-list">
+      <h3 style="margin:0 0 2px">23 種恩賜總覽</h3>
+      <p class="rank-note">每種恩賜由 5 題組成，滿分 20 分。點任一列可展開該恩賜的概念、相關經文、可能的服事與各題得分。</p>
+      <div id="rank-items"></div>
+    </div>
+
+    <div class="after-note">
+      當你唸出與你的恩賜相稱的恩賜特徵時，心中若湧上滿足、欣喜的確信，你就是正確掌握了自己的恩賜。然而請記得，當你在教會實際事奉時，你的恩賜才能得到確認與證實。
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn secondary" onclick="openGrid()">修改答案</button>
+      <button class="btn secondary" onclick="saveResultImage()">儲存圖片</button>
+      <button class="btn secondary" onclick="shareResult()">分享結果</button>
+      <button class="btn" onclick="resetAll()">重新作答</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+
+/* ════════════ 資料：115 題（依原書題號順序） ════════════ */
+const QUESTIONS = [
+  /*  1 */ "能夠依照他人的狀況，給予具體且實用的聖經話語。",
+  /*  2 */ "研讀聖經和研究真理時，總是感到喜樂，也願意專心地投入許多時間。",
+  /*  3 */ "因著純粹信靠神的話語，生命目的變得明確。",
+  /*  4 */ "因著你的禱告，生病的人得醫治。",
+  /*  5 */ "曾經透過超自然的神蹟，見證活著的神。",
+  /*  6 */ "靠著聖靈，能確切傳達神對個人的心意。",
+  /*  7 */ "可以清楚分辨人的動機純正或不純正。",
+  /*  8 */ "禱告時，曾用神所賜的不曾學習的方言禱告。",
+  /*  9 */ "能立即明白方言的意思。",
+  /* 10 */ "付出很大的心力在開拓教會以及發展健康的教會上。",
+  /* 11 */ "能夠簡潔又有系統地向人解釋聖經。",
+  /* 12 */ "能正確分辨對方的需要。",
+  /* 13 */ "立定目標，並且有向人們傳達目標的能力。",
+  /* 14 */ "經常有人因你的安慰和建言而得恢復和醫治。",
+  /* 15 */ "享受超越主日奉獻和什一奉獻的擺上。",
+  /* 16 */ "能夠凝聚大家的心，使眾人同心合一。",
+  /* 17 */ "看到可憐的人就會懷著同情的心幫助他們。",
+  /* 18 */ "每當想起未信者還沒有得著救恩時，就憐憫他們。",
+  /* 19 */ "喜歡養育和造就人，使他們更像耶穌。",
+  /* 20 */ "有照顧人的能力，讓新朋友感受到被歡迎。",
+  /* 21 */ "能使用各種素材製作出實用與美觀的物品。",
+  /* 22 */ "一天火熱地禱告三小時以上。",
+  /* 23 */ "以敬拜讚美、戲劇、樂器、美術、舞蹈等才藝尊榮神。",
+  /* 24 */ "默想聖經，並在生命中具體應用和實踐神的話語。",
+  /* 25 */ "有發掘、分析及分類聖經中話語、基督教思想和信息的能力。",
+  /* 26 */ "因神的應許必定成就，所以總是有勇氣和自信。",
+  /* 27 */ "堅定相信神能醫治所有疾病。",
+  /* 28 */ "當勇敢宣告神是行神蹟的神時，周圍便發生神蹟。",
+  /* 29 */ "能從神直接領受話語去勸勉或責備人。",
+  /* 30 */ "能適當地分辨出對方的話是真實或虛謊。",
+  /* 31 */ "能以別國語言或不明白的語言熱切禱告。",
+  /* 32 */ "可以理解別人所說的方言。",
+  /* 33 */ "有教導服事同工的特別能力。",
+  /* 34 */ "常向人解釋聖經真理，並且帶領他們順服真理。",
+  /* 35 */ "樂意時常幫助他人。",
+  /* 36 */ "有架構的能力，使服事更有果效。",
+  /* 37 */ "能看見人的潛能，並用神的話語扶持鼓勵人。",
+  /* 38 */ "為著主的緣故能夠放下一切的物質與財富。",
+  /* 39 */ "能夠使共同體組織化，進而讓事工有效率地執行。",
+  /* 40 */ "視別人的痛苦為自己的痛苦。",
+  /* 41 */ "與未信者對話的時候，總是能將話題引至福音的方向。",
+  /* 42 */ "對信心軟弱的人有份責任感，能以愛和忍耐養育造就他們。",
+  /* 43 */ "常常邀請客人到家中，與人營造親密的關係。",
+  /* 44 */ "善於使用各樣工具和器材。",
+  /* 45 */ "享受禱告的時刻。",
+  /* 46 */ "關心現代人的文化，也希望透過文化事工傳揚耶穌。",
+  /* 47 */ "能憑直覺解決複雜的問題。",
+  /* 48 */ "對解釋或翻譯聖經甘之如飴。",
+  /* 49 */ "對神的話語毫不懷疑，倚靠神的話語預備未來的事奉。",
+  /* 50 */ "有人生病的時候，會請你為病人醫治禱告。",
+  /* 51 */ "成為神彰顯超自然能力的器皿。",
+  /* 52 */ "能以神所賜的話語或勸告來為人們指引方向。",
+  /* 53 */ "能夠分辨聖靈的工作和邪靈的工作。",
+  /* 54 */ "用方言禱告時更有力。",
+  /* 55 */ "能夠清楚地明白自己所說的方言內容。",
+  /* 56 */ "熱切渴望去農村、漁村或宣教地開拓教會。",
+  /* 57 */ "有許多人說，他們因為你而更深入了解聖經真理。",
+  /* 58 */ "幫助人使你感到快樂。",
+  /* 59 */ "提供異象，賦予人一同服事的動機。",
+  /* 60 */ "常常在給人忠告時，發現自己的各種狀況。",
+  /* 61 */ "能夠敏銳察覺他人在財務上的需要。",
+  /* 62 */ "能夠賦予人動力，讓大家自發性地合作，共同達成目標。",
+  /* 63 */ "能夠深深體會身體受苦或精神受壓迫的人。",
+  /* 64 */ "能夠與第一次見面的人相談甚歡。",
+  /* 65 */ "人們會以你的行為和話語為榜樣，跟從你的決定。",
+  /* 66 */ "你很有人情味，讓身邊的人都感到舒適自在。",
+  /* 67 */ "常常聽別人誇讚我的手藝精巧。",
+  /* 68 */ "常有人請你為他們禱告。",
+  /* 69 */ "想以各種藝術形式敬拜神。",
+  /* 70 */ "面對特殊情況時，神的話語會帶領你找到解決問題的具體方法。",
+  /* 71 */ "享受研讀聖經、領受真理的樂趣。",
+  /* 72 */ "相信不論處在任何困境，神都會與我同行並成就祂的美意。",
+  /* 73 */ "為生病的人禱告時，心裡感到火熱。",
+  /* 74 */ "神使用你帶出很多超自然的現象。",
+  /* 75 */ "神賜給你對未來即將發生的重要事件有預先感知的靈敏度。",
+  /* 76 */ "可以迅速地明白他人對聖經的解釋或應用是否正確。",
+  /* 77 */ "用方言禱告的時候更順暢、有果效。",
+  /* 78 */ "能夠理解以前不了解的語言，還能傳達其中的意義。",
+  /* 79 */ "特別關心無法自立的教會和牧者。",
+  /* 80 */ "善用聖經的話語，並給予會眾簡潔又實際的教導。",
+  /* 81 */ "因著你的幫助，許多人能發揮恩賜並嶄露頭角。",
+  /* 82 */ "知道適才適所地配置人力。",
+  /* 83 */ "牢記從聖經得到的領悟，並時常與需要神話語的人分享。",
+  /* 84 */ "盡全力幫助身旁有困難的人。",
+  /* 85 */ "比起一個人做所有的事，更會動員、分派人到適當的位置共同完成任務。",
+  /* 86 */ "能夠發現有需要幫助的人，並實際給他們溫暖與幫助。",
+  /* 87 */ "很多人藉由我傳的福音而得救。",
+  /* 88 */ "幫助人發現自己的恩賜，使他們服事基督身體——教會。",
+  /* 89 */ "樂於為人提供膳食和住處。",
+  /* 90 */ "喜歡將家裡或教會佈置得很漂亮。",
+  /* 91 */ "可以長時間禱告，而且常常感受到神回應你的禱告。",
+  /* 92 */ "時常聽別人說你很有創意。",
+  /* 93 */ "能適當地使用以前背誦過的聖經金句和讀過的經文。",
+  /* 94 */ "擁有知識和洞察力來幫助教會和基督徒。",
+  /* 95 */ "相信神會供應一切所需。",
+  /* 96 */ "敏銳於神在醫治上的同在。",
+  /* 97 */ "透過神所行的超自然醫治大能，向很多人傳福音。",
+  /* 98 */ "不害怕在公眾場合說話，並能強而有力地傳講神話語。",
+  /* 99 */ "能分辨人的話語和行為的動機是出自信仰還是肉體。",
+  /*100 */ "能用未曾學過的語言讚美神。",
+  /*101 */ "可以翻譯方言來讚美神。",
+  /*102 */ "為未得之地憂心，迫切希望該地能建造教會。",
+  /*103 */ "覺得教導聖經話語是一件簡單的事，也很享受學習神的話語。",
+  /*104 */ "有願意的心去承接不會彰顯出來的事、不會讓人看見功勞的事，以及看起來毫不起眼的事。",
+  /*105 */ "事前做詳細的計畫與準備。",
+  /*106 */ "常常應邀去作協談、輔導。",
+  /*107 */ "為了奉獻和賙濟，願意過簡樸的生活。",
+  /*108 */ "明白自己現在所處的位置，也知道下一個階段的方向。",
+  /*109 */ "能滿足弱勢團體在經濟、精神及屬靈上的需要。",
+  /*110 */ "禱告時，時常將焦點放在傳福音的對象。",
+  /*111 */ "積極尋找需要幫助的基督徒，並且和他們一起禱告。",
+  /*112 */ "找到與人自在相處的方法。",
+  /*113 */ "能為服事上所需要的物品提供構想或設計。",
+  /*114 */ "真心接受別人代禱的請求，願意刻意挪出時間為他禱告。",
+  /*115 */ "想要用各式各樣創新的方法和藝術形式讓大家認識福音。"
+];
+
+/* ════════════ 資料：23 種恩賜（依評量表列序；第 n 種恩賜＝題號 n、n+23、n+46、n+69、n+92） ════════════ */
+const GIFTS = [
+  { name:"智慧",
+    concept:"有將真理的話語運用在具體的狀況中的能力。",
+    verses:"使徒行傳六：3，六：10；哥林多前書二：1-13，十二：8；雅各書一：5-6；彼得後書三：15-16。",
+    ministries:"帶領幸福小組、帶領小組聚會、養育班／門徒學校／門徒大學老師、代禱組、協談輔導、解決衝突、恩賜諮詢、教師、企劃、出版、製作福音單張、敬拜影片製作等。" },
+  { name:"知識",
+    concept:"有分析解釋聖經並且順利傳達的能力。",
+    verses:"羅馬書十五：14；哥林多前書八：1-2；哥林多後書十一：6；歌羅西書二：2-3。",
+    ministries:"帶領幸福小組、帶領小組聚會、養育班／門徒學校／門徒大學老師、教師、聖經翻譯、教會成長研究、會議準備、訂定長期計畫、查經、宣傳、神學研究、宣教行政、資料蒐集、電算業務、奉獻計算、帳務整理、出版等。" },
+  { name:"信心",
+    concept:"靠著對神大能堅定的信心，有跟隨並行出神應許的能力。",
+    verses:"使徒行傳十一：22-24，廿七：21-25；羅馬書四：18-21；哥林多前書十二：9；希伯來書十一章。",
+    ministries:"代禱組、訂定長期計畫、開拓教會、國內宣教、海外宣教、傳福音等。" },
+  { name:"醫病",
+    concept:"靠著神的幫助有醫治疾病的能力。",
+    verses:"約翰福音九：1-12；使徒行傳三：1-10，五：12-16；哥林多前書十二：9；雅各書五：14-15。",
+    ministries:"代禱組、協談組、探訪組、醫治事工等。" },
+  { name:"能力",
+    concept:"有以超自然方式傳達神的事工和信息的能力。",
+    verses:"馬太福音十四：28-33；使徒行傳九：36-42，十九：11-20；羅馬書十五：18-19；哥林多後書十二：12。",
+    ministries:"帶領幸福小組、代禱組、帶領小組聚會、傳福音、海外宣教等。" },
+  { name:"預言",
+    concept:"能夠具體地在生活中應用神的話語，並有預知或預測未來的能力。",
+    verses:"路加福音七：26；使徒行傳十五：32，廿一：9-11；羅馬書十二：6；哥林多前書十二：10。",
+    ministries:"帶領幸福小組、帶領小組聚會、養育班／門徒學校／門徒大學老師、教師、海外宣教、話語宣告、協談、敬拜組、代禱組等。" },
+  { name:"分辨諸靈",
+    concept:"有分辨真理是非，或是分辨屬神之靈或屬撒但之靈的能力。",
+    verses:"馬太福音十六：21-23；使徒行傳五：1-11，十六：16-18；約翰一書四：1-6。",
+    ministries:"代禱組、傳福音、社會服務組、企劃、出版、宣傳、協談、教會委員會委員、行政、會計等。" },
+  { name:"方言",
+    concept:"有能力使用從未學過的語言禱告、敬拜和讚美神。",
+    verses:"馬可福音十六：17；使徒行傳二：1-13，十九：1-7；哥林多前書十二：10，十四：4-6。",
+    ministries:"禱告事工、代禱組、傳福音、海外宣教等。" },
+  { name:"翻方言",
+    concept:"有立即解釋或傳達方言的能力。",
+    verses:"哥林多前書十二：10，十二：30，十四：5，十四：13，十四：26-28。",
+    ministries:"禱告事工、代禱組、傳福音、海外宣教等。" },
+  { name:"開拓",
+    concept:"有開拓及管理眾多事工、同工，以及支援他們的能力。",
+    verses:"哥林多前書十二：28-29；哥林多後書十二：12；加拉太書一：1；以弗所書四：11。",
+    ministries:"開拓教會、訂定長期計畫、宣教區域負責人、事工組長、國內宣教管理組、海外宣教管理組、超級執行長（教區管理者）、執行長（區長）、超級小組長（管理五個小組長）等。" },
+  { name:"教導",
+    concept:"具備有效傳講真理和教導神話語的能力。",
+    verses:"使徒行傳十八：24-28，二十：20-21；哥林多前書十二：28；以弗所書四：11-14；雅各書三：1。",
+    ministries:"帶領幸福小組、帶領小組聚會、養育班／門徒學校／門徒大學老師、兒童／青年老師、帶領小組、查經班、讀書會、教育行政、傳道教育、各種教導的事工等。" },
+  { name:"幫助人的",
+    concept:"有能力補足其他恩賜者的需要，幫助他人將恩賜發揮得淋漓盡致。",
+    verses:"馬可福音十五：40-41；路加福音八：2-3；使徒行傳九：36，十九：22；哥林多前書十二：28，十六：15。",
+    ministries:"新家人關懷、新家人招待組、新家人探訪、清潔組、電話協談事工、民意調查、祕書業務、照顧孩童、護理、結婚、喪禮、接待講員、車輛駕駛等。" },
+  { name:"行政管理",
+    concept:"為了達成共同的目標，有組織設立目標並帶領人的能力。",
+    verses:"出埃及記十八：13-27；哥林多前書十二：28；帖撒羅尼迦前書五：12-13；提摩太前書三：1-7，五：17-22。",
+    ministries:"組長、養育班／門徒學校／門徒大學行政支援、敬拜主領、部門主任、企劃製作、財政管理、週報作業、傳福音活動、小組調整、文書管理、教會活動企劃、同工管理等。" },
+  { name:"勸勉",
+    concept:"在愛中說勸勉的話和神的話語，有使需要安慰和鼓勵的人重新得力的能力。",
+    verses:"使徒行傳四：36；羅馬書十二：6-8；帖撒羅尼迦前書二：11；提摩太前書四：13；希伯來書十：25。",
+    ministries:"小組長、社會福利組、關懷組、教師、慈善事工、協談、探訪組、小組事工、恩賜諮詢、代禱組、電話協談、感化院事工、護理事工等。" },
+  { name:"奉獻（救濟）",
+    concept:"為了神的國、教會以及貧窮的人，慷慨獻上物質和時間。",
+    verses:"馬可福音十二：41-44；路加福音三：11；羅馬書十二：8；哥林多後書八：1-7，九：2-8。",
+    ministries:"社會福利組、宣教士管理組、事工輔導支援、財政委員、特殊事工支援委員、財政危機管理者、救濟部、照顧弱勢族群、社福事工、感化院事工、婦女事工、安養中心事工等。" },
+  { name:"領導力",
+    concept:"能揭示清楚的異象及目標，具有激發大家自發合作的能力。",
+    verses:"出埃及記十八：13-27；路加福音廿二：25-26；羅馬書十二：8；帖撒羅尼迦前書五：12-13；希伯來書十三：17。",
+    ministries:"敬拜組長、聖詩班指揮、多媒體組長、表演藝術、帶領幸福小組、帶領小組聚會、兒童／青年教師、養育班／門徒學校／門徒大學老師、敬拜主領、部門領袖等。" },
+  { name:"憐憫",
+    concept:"同情憐憫受苦的人，有實踐出基督慈愛的能力。",
+    verses:"馬太福音二十：29-34，二十五：34-40；馬可福音九：41；路加福音十：33-37；使徒行傳十一：28-30；羅馬書十二：8。",
+    ministries:"社會福利組、醫療宣教、特殊傳道、代禱組、協談、感化院傳福音、外勞福音事工、身障人士事工、救濟部、獨居老人事工、青少年關懷事工等。" },
+  { name:"傳福音",
+    concept:"傳福音很有果效，有使未信者成為耶穌門徒的能力。",
+    verses:"使徒行傳八：5-6，八：6-40；羅馬書十：14-15；以弗所書四：11-14；提摩太後書四：5。",
+    ministries:"每日傳道小組、特殊宣教組、帶領幸福小組、協談、教會開拓組、海外宣教、兒童／青少年／街頭傳福音、傳福音事工開發組等。" },
+  { name:"牧養",
+    concept:"為了會友的屬靈成長而養育、保護和指導他們的能力。",
+    verses:"約翰福音十：1-18；使徒行傳二十：28-31；以弗所書四：11-14；提摩太前書三：1-7；彼得前書五：1-3。",
+    ministries:"帶領幸福小組、帶領小組聚會、恩賜諮詢、兒童／青少年事工、小組長、青年事工、新家人服事等。" },
+  { name:"接待",
+    concept:"願意開放家庭提供舒適愉快的膳食和住處。",
+    verses:"創世記十八：1-8；馬太福音十：11-14；路加福音十：38-42；羅馬書十二：13；希伯來書十三：1-2。",
+    ministries:"新家人關懷服事、新家人歡迎組、新家人落戶事工、特殊宣教組、關懷組、小組事工、會前歡迎、接待客人、準備住宿、青年事工、幫助流浪者事工等。" },
+  { name:"才幹",
+    concept:"具有為服事上所需要的物品提供創意的構想或設計的能力。",
+    verses:"出埃及記三十：22-31；列王紀下十二：11-13；歷代志下三十四：9-13；使徒行傳九：36-39，十八：3。",
+    ministries:"會堂管理組、機動組、多媒體組、庭園園藝、維修人員、海外宣教、教會佈置、新家人歡迎室、新家人歡迎小卡／禮物製作、兒童傳福音、嬰幼兒主日學老師等。" },
+  { name:"禱告",
+    concept:"有持續為人禱告的能力。",
+    verses:"路加福音廿二：41-44；使徒行傳十二：12；歌羅西書一：9-12；提摩太前書二：1-2；雅各書五：4-16。",
+    ministries:"代禱組、帶領禱告會、接力禱告、特別禱告組、傳福音小組、海外宣教組等。" },
+  { name:"藝能",
+    concept:"具有用各式各樣的藝術類型來敬拜讚美或傳福音的能力。",
+    verses:"出埃及記三十一：1-11；撒母耳記下六：12-16；列王紀上七：14；詩篇一五〇：3-5；馬可福音四：2，四：33。",
+    ministries:"宣傳、出版、企劃、編輯、設計、聚會規劃、表演組、文化事工、佈置、敬拜組、默劇、音樂劇、手工藝小組、室內佈置、作詞、作曲、多媒體組等。" }
+];
+
+const SCALE = [
+  { v:4, label:"非常正確，總是如此" },
+  { v:2, label:"時常如此" },
+  { v:1, label:"偶爾如此" },
+  { v:0, label:"從來沒有這樣的經驗" }
+];
+
+const N = QUESTIONS.length;          // 115
+const G = GIFTS.length;              // 23
+const PER = 5;                       // 每種恩賜 5 題
+const MAX = 4 * PER;                 // 每種恩賜滿分 20
+const KEY = "gift-assessment-v1";
+
+/* ════════════ 純邏輯（可獨立測試） ════════════ */
+
+// 第 gi 種恩賜（0 起算）對應的題目索引（0 起算）：gi、gi+23、gi+46、gi+69、gi+92
+function questionIdxForGift(gi){
+  const out = [];
+  for(let k = 0; k < PER; k++) out.push(gi + k * G);
+  return out;
+}
+
+// 計算 23 種恩賜的分數；answers 為長度 115 的陣列（未作答＝null 視為 0）
+function computeScores(answers){
+  return GIFTS.map((g, gi)=>{
+    const idxs = questionIdxForGift(gi);
+    const detail = idxs.map(qi => ({ num: qi + 1, text: QUESTIONS[qi], score: answers[qi] == null ? 0 : answers[qi] }));
+    const total = detail.reduce((s, d)=> s + d.score, 0);
+    return { gi, name: g.name, concept: g.concept, verses: g.verses, ministries: g.ministries, total, detail };
+  });
+}
+
+// 依總分排序（同分維持評量表原順序），並標出「同分同名次」的名次
+function rankScores(scores){
+  const sorted = scores.slice().sort((a, b)=> b.total - a.total || a.gi - b.gi);
+  let rank = 0, prev = null;
+  sorted.forEach((s, i)=>{
+    if(prev === null || s.total < prev){ rank = rank + 1; prev = s.total; }
+    s.rank = rank;               // 同分＝同名次（1、1、2、3…的密集名次）
+    s.order = i + 1;
+  });
+  return sorted;
+}
+
+// 具有代表性的恩賜：名次前三的群組（同分列同一欄位；0 分不列為代表恩賜）
+function representativeSlots(ranked){
+  const slots = [];
+  for(let r = 1; r <= 3; r++){
+    const group = ranked.filter(s => s.rank === r && s.total > 0);
+    if(group.length) slots.push({ rank: r, names: group.map(s => s.name), total: group[0].total });
+  }
+  return slots;
+}
+
+/* ════════════ 狀態 ════════════ */
+let answers = new Array(N).fill(null);
+let cur = 0;
+let userName = "";
+
+function answeredCount(){ return answers.reduce((s, a)=> s + (a == null ? 0 : 1), 0); }
+function isComplete(){ return answeredCount() === N; }
+function firstUnanswered(){ for(let i = 0; i < N; i++) if(answers[i] == null) return i; return -1; }
+function nextUnansweredFrom(from){
+  for(let i = from; i < N; i++) if(answers[i] == null) return i;
+  for(let i = 0; i < from; i++) if(answers[i] == null) return i;
+  return -1;
+}
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify({ answers, name: userName })); }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    if(Array.isArray(data.answers) && data.answers.length === N){
+      answers = data.answers.map(a => (a === 4 || a === 2 || a === 1 || a === 0) ? a : null);
+    }
+    if(typeof data.name === "string") userName = data.name;
+  }catch(e){}
+}
+
+/* ════════════ 畫面切換 ════════════ */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 開始頁 ---------- */
+function renderStart(){
+  const n = answeredCount();
+  const btn = document.getElementById("btn-start");
+  const btnReset = document.getElementById("btn-reset-start");
+  document.getElementById("inp-name").value = userName;
+  if(n > 0 && !isComplete()){
+    btn.textContent = "繼續作答（已答 " + n + "／115 題）";
+    btnReset.style.display = "";
+  }else if(isComplete()){
+    btn.textContent = "查看上次結果";
+    btnReset.style.display = "";
+  }else{
+    btn.textContent = "開始作答";
+    btnReset.style.display = "none";
+  }
+  show("scr-start");
+}
+function startQuiz(){
+  userName = document.getElementById("inp-name").value.trim();
+  save();
+  if(isComplete()){ showResult(); return; }
+  const first = firstUnanswered();
+  cur = first === -1 ? 0 : first;
+  renderQuestion();
+  show("scr-quiz");
+}
+function resetAll(){
+  if(answeredCount() > 0 && !confirm("確定要清除所有作答紀錄、重新開始嗎？")) return;
+  answers = new Array(N).fill(null);
+  cur = 0;
+  save();
+  renderStart();
+}
+
+/* ---------- 作答頁 ---------- */
+function renderQuestion(){
+  document.getElementById("q-cur").textContent = cur + 1;
+  document.getElementById("q-label").textContent = "第 " + (cur + 1) + " 題";
+  document.getElementById("q-text").textContent = QUESTIONS[cur];
+  document.getElementById("q-done").textContent = answeredCount();
+  document.getElementById("q-progress").style.width = (answeredCount() / N * 100) + "%";
+  document.getElementById("btn-prev").disabled = (cur === 0);
+  document.getElementById("btn-next").disabled = (cur === N - 1);
+
+  // 選項按鈕只建一次、之後就地更新：保留鍵盤焦點，並讓報讀器讀得到選取狀態
+  const box = document.getElementById("q-opts");
+  if(!box.childElementCount){
+    SCALE.forEach(opt=>{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.dataset.v = opt.v;
+      b.setAttribute("role", "radio");
+      b.innerHTML = '<span class="num">' + opt.v + '</span><span>' + opt.label + '</span>';
+      b.onclick = ()=> pick(opt.v);
+      box.appendChild(b);
+    });
+  }
+  Array.from(box.children).forEach(b=>{
+    const sel = answers[cur] === Number(b.dataset.v);
+    b.classList.toggle("selected", sel);
+    b.setAttribute("aria-checked", sel ? "true" : "false");
+  });
+  const live = document.getElementById("sr-live");
+  if(live) live.textContent = "第 " + (cur + 1) + " 題：" + QUESTIONS[cur];
+}
+let advanceTimer = null;
+function cancelAdvance(){
+  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+}
+function pick(v){
+  answers[cur] = v;
+  save();
+  renderQuestion();          // 立刻顯示選取狀態
+  cancelAdvance();
+  advanceTimer = setTimeout(()=>{
+    advanceTimer = null;
+    const next = nextUnansweredFrom(cur + 1);
+    if(next === -1){ showResult(); }
+    else{ cur = next; renderQuestion(); }
+  }, 260);
+}
+function prevQ(){ cancelAdvance(); if(cur > 0){ cur--; renderQuestion(); } }
+function nextQ(){ cancelAdvance(); if(cur < N - 1){ cur++; renderQuestion(); } }
+
+/* ---------- 總覽頁 ---------- */
+function openGrid(){
+  cancelAdvance();
+  renderGrid();
+  show("scr-grid");
+}
+function renderGrid(){
+  document.getElementById("grid-done").textContent = answeredCount();
+  const btn = document.getElementById("btn-to-result");
+  btn.disabled = !isComplete();
+  btn.textContent = isComplete() ? "查看結果" : "查看結果（還剩 " + (N - answeredCount()) + " 題）";
+  const box = document.getElementById("grid-cells");
+  box.innerHTML = "";
+  for(let i = 0; i < N; i++){
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "cell" + (answers[i] != null ? " done" : "") + (i === cur ? " cur" : "");
+    c.textContent = i + 1;
+    c.title = answers[i] != null ? ("第 " + (i + 1) + " 題：已答 " + answers[i] + " 分") : ("第 " + (i + 1) + " 題：未作答");
+    c.onclick = ()=>{ cancelAdvance(); cur = i; renderQuestion(); show("scr-quiz"); };
+    box.appendChild(c);
+  }
+}
+function backToQuiz(){
+  renderQuestion();
+  show("scr-quiz");
+}
+
+/* ---------- 結果頁 ---------- */
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function showResult(){
+  if(!isComplete()){
+    const miss = firstUnanswered();
+    alert("還有 " + (N - answeredCount()) + " 題未作答，先帶你到第 " + (miss + 1) + " 題。");
+    cur = miss;
+    renderQuestion();
+    show("scr-quiz");
+    return;
+  }
+  const ranked = rankScores(computeScores(answers));
+  const slots = representativeSlots(ranked);
+
+  const d = new Date();
+  const dateStr = d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+  document.getElementById("result-sub").textContent =
+    (userName ? userName + "・" : "") + dateStr + "・共作答 115 題";
+
+  // 具有代表性的恩賜（前三名，同分同欄；全 0 分時給提示）
+  const repBox = document.getElementById("rep-slots");
+  repBox.innerHTML = slots.length ? slots.map(s =>
+    '<div class="rep-slot">' +
+      '<span class="rep-rank">' + s.rank + '</span>' +
+      '<span class="rep-names">' + s.names.map(esc).join("、") + '</span>' +
+      '<span class="rep-score">' + s.total + ' 分</span>' +
+    '</div>'
+  ).join("") :
+    '<div class="rep-slot"><span class="rep-names" style="font-size:1rem">所有題目皆為 0 分，無法列出代表恩賜——請依實際經驗重新作答。</span></div>';
+
+  // 23 種恩賜總覽
+  const list = document.getElementById("rank-items");
+  list.innerHTML = ranked.map(s=>{
+    const top = s.rank <= 3 && s.total > 0;
+    const pct = Math.round(s.total / MAX * 100);
+    const qRows = s.detail.map(dd =>
+      '<tr><td class="qn">第 ' + dd.num + ' 題</td><td>' + esc(dd.text) + '</td><td class="qs">' + dd.score + '</td></tr>'
+    ).join("");
+    return '<details class="gift' + (top ? ' top' : '') + '">' +
+      '<summary><span class="g-row">' +
+        '<span class="g-rank">' + s.rank + '</span>' +
+        '<span class="g-name">' + esc(s.name) + '</span>' +
+        '<span class="g-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="g-score">' + s.total + '<small>／' + MAX + '</small></span>' +
+      '</span></summary>' +
+      '<div class="g-body">' +
+        '<p><span class="g-label">概念：</span>' + esc(s.concept) + '</p>' +
+        '<p><span class="g-label">相關經文：</span>' + esc(s.verses) + '</p>' +
+        '<p><span class="g-label">可能的服事：</span>' + esc(s.ministries) + '</p>' +
+        '<table class="g-qs"><tbody>' + qRows + '</tbody></table>' +
+      '</div>' +
+    '</details>';
+  }).join("");
+
+  show("scr-result");
+}
+
+/* ---------- 匯出圖片／分享結果 ---------- */
+function roundRectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// 把結果畫成一張圖卡（1000×動態高，2 倍解析度輸出）
+function buildResultCanvas(){
+  const ranked = rankScores(computeScores(answers));
+  const slots = representativeSlots(ranked);
+  const FONT = '"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+  const W = 1000, pad = 56, rowH = 52, lineH = 44;
+  const nameX = pad + 92;                      // 同分名單起點
+  const scoreRight = W - pad - 34;             // 金框內緣（分數右對齊位置）
+  const nameAvailW = scoreRight - 70 - nameX;  // 名單可用寬（右側留 70px 給分數）
+
+  // 同分名單先量測換行（同名次恩賜可能很多，畫布不像 HTML 會自動換行）
+  const measCtx = document.createElement("canvas").getContext("2d");
+  measCtx.font = "bold 32px " + FONT;
+  const slotLines = slots.map(s=>{
+    const lines = [];
+    let line = "";
+    s.names.forEach(nm=>{
+      const joined = line ? line + "、" + nm : nm;
+      if(line && measCtx.measureText(joined).width > nameAvailW){
+        lines.push(line); line = nm;
+      }else{
+        line = joined;
+      }
+    });
+    if(line) lines.push(line);
+    return lines;
+  });
+  const slotHeights = slotLines.map(lines => lines.length * lineH + 22);
+  const slotsTotalH = slots.length ? slotHeights.reduce((a, b)=> a + b, 0) : 66;
+  const repH = 92 + slotsTotalH + 10;
+  const H = pad + 66 + 44 + 18 + repH + 46 + ranked.length * rowH + 70;
+
+  const c = document.createElement("canvas");
+  c.width = W * 2; c.height = H * 2;
+  const ctx = c.getContext("2d");
+  ctx.scale(2, 2);
+
+  ctx.fillStyle = "#faf6ee"; ctx.fillRect(0, 0, W, H);
+  let y = pad;
+
+  // 標題與姓名日期
+  ctx.fillStyle = "#2c2a25"; ctx.font = "bold 40px " + FONT; ctx.textAlign = "center";
+  ctx.fillText("恩賜評量結果", W / 2, y + 40); y += 66;
+  const d = new Date();
+  const sub = (userName ? userName + "・" : "") +
+    d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+  ctx.fillStyle = "#6b665c"; ctx.font = "22px " + FONT;
+  ctx.fillText(sub, W / 2, y + 22); y += 44 + 18;
+
+  // 代表恩賜金框
+  ctx.textAlign = "left";
+  roundRectPath(ctx, pad, y, W - pad * 2, repH, 16);
+  ctx.fillStyle = "#fdf6e3"; ctx.fill();
+  ctx.strokeStyle = "#e7d9ac"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#b8860b"; ctx.font = "bold 28px " + FONT;
+  ctx.fillText("具有代表性的恩賜", pad + 34, y + 52);
+  let sy = y + 92;
+  if(!slots.length){
+    ctx.fillStyle = "#8a7a4d"; ctx.font = "22px " + FONT;
+    ctx.fillText("所有題目皆為 0 分，無法列出代表恩賜。", pad + 34, sy + 20);
+  }
+  slots.forEach((s, si)=>{
+    const lines = slotLines[si];
+    ctx.fillStyle = "#b8860b";
+    ctx.beginPath(); ctx.arc(pad + 56, sy + 22, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 24px " + FONT; ctx.textAlign = "center";
+    ctx.fillText(String(s.rank), pad + 56, sy + 31);
+    ctx.textAlign = "right";                          // 分數固定右對齊在金框內緣，永不出框
+    ctx.fillStyle = "#8a7a4d"; ctx.font = "22px " + FONT;
+    ctx.fillText(s.total + " 分", scoreRight, sy + 31);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2c2a25"; ctx.font = "bold 32px " + FONT;
+    lines.forEach((ln, li)=> ctx.fillText(ln, nameX, sy + 33 + li * lineH));
+    sy += slotHeights[si];
+  });
+  y += repH + 46;
+
+  // 23 種恩賜長條總覽
+  ranked.forEach(s=>{
+    const topG = s.rank <= 3 && s.total > 0;
+    ctx.fillStyle = topG ? "#b8860b" : "#e8e4da";
+    ctx.beginPath(); ctx.arc(pad + 18, y + 18, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = topG ? "#fff" : "#6b665c";
+    ctx.font = "bold 19px " + FONT; ctx.textAlign = "center";
+    ctx.fillText(String(s.rank), pad + 18, y + 25);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2c2a25"; ctx.font = "bold 24px " + FONT;
+    ctx.fillText(s.name, pad + 48, y + 27);
+    const bx = pad + 48 + 170, bw = W - pad - 96 - bx;
+    roundRectPath(ctx, bx, y + 10, bw, 16, 8);
+    ctx.fillStyle = "#f0ebdf"; ctx.fill();
+    const fw = s.total > 0 ? Math.max(s.total / MAX * bw, 16) : 0;
+    if(fw > 0){
+      roundRectPath(ctx, bx, y + 10, fw, 16, 8);
+      ctx.fillStyle = topG ? "#c9973f" : "#3f5bd6"; ctx.fill();
+    }
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#2c2a25"; ctx.font = "bold 26px " + FONT;
+    ctx.fillText(String(s.total), W - pad - 48, y + 27);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#a9a294"; ctx.font = "18px " + FONT;
+    ctx.fillText("／20", W - pad - 46, y + 26);
+    y += rowH;
+  });
+
+  ctx.fillStyle = "#a9a294"; ctx.font = "18px " + FONT; ctx.textAlign = "center";
+  ctx.fillText("恩賜評量・共 115 題・每種恩賜滿分 20 分", W / 2, H - 26);
+  return c;
+}
+
+// 純文字版結果（分享／複製用）
+function resultText(){
+  const ranked = rankScores(computeScores(answers));
+  const slots = representativeSlots(ranked);
+  const d = new Date();
+  const lines = [];
+  lines.push("📋 恩賜評量結果" + (userName ? "｜" + userName : "") +
+    "（" + d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + "）");
+  lines.push("");
+  lines.push("🏆 具有代表性的恩賜");
+  if(slots.length){
+    slots.forEach(s=> lines.push(s.rank + ". " + s.names.join("、") + "（" + s.total + " 分）"));
+  }else{
+    lines.push("（所有題目皆為 0 分）");
+  }
+  lines.push("");
+  lines.push("全部 23 種（滿分 20）：");
+  lines.push(ranked.map(s=> s.name + " " + s.total).join("、"));
+  return lines.join("\n");
+}
+
+// LINE／FB／IG 等 App 內建瀏覽器：a[download]+blob 下載多半無聲失敗，改走長按儲存
+function isInAppBrowser(){
+  return /\bLine\/|FBAV|FBAN|Instagram|MicroMessenger/i.test(navigator.userAgent);
+}
+function showImageOverlay(dataUrl){
+  let ov = document.getElementById("img-overlay");
+  if(!ov){
+    ov = document.createElement("div");
+    ov.id = "img-overlay";
+    ov.innerHTML =
+      '<div class="ov-tip">此瀏覽器無法直接下載檔案。<br>請<strong>長按下方圖片</strong>，選「儲存圖片／加入相簿」即可保存。</div>' +
+      '<img alt="恩賜評量結果圖卡">' +
+      '<button type="button" class="btn secondary small" onclick="closeImageOverlay()">關閉</button>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = dataUrl;
+  ov.style.display = "flex";
+}
+function closeImageOverlay(){
+  const ov = document.getElementById("img-overlay");
+  if(ov) ov.style.display = "none";
+}
+
+function saveResultImage(){
+  if(!isComplete()){ alert("請先完成全部 115 題再儲存結果。"); return; }
+  const canvas = buildResultCanvas();
+  if(isInAppBrowser()){
+    showImageOverlay(canvas.toDataURL("image/png"));
+    return;
+  }
+  canvas.toBlob(blob=>{
+    if(!blob){ alert("圖片產生失敗，請改用「分享結果」。"); return; }
+    const d = new Date();
+    const ymd = d.getFullYear() +
+      String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "恩賜評量結果" + (userName ? "_" + userName : "") + "_" + ymd + ".png";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }, "image/png");
+}
+
+function copyTextFallback(text, reason){
+  const done = ok => alert(ok
+    ? reason + "，已改將文字結果複製到剪貼簿，直接貼上即可傳給別人。"
+    : reason + "，也無法自動複製文字，請改用「儲存圖片」後傳送圖片。");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>done(true), ()=>done(false));
+    return;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){}
+  ta.remove();
+  done(ok);
+}
+
+// 「使用者取消」或「分享面板已開啟」都不算失敗，靜默返回
+function isShareCancel(e){
+  return e && (e.name === "AbortError" || e.name === "InvalidStateError");
+}
+
+let shareBusy = false;   // 防連點：分享進行中忽略重複點擊
+async function shareResult(){
+  if(!isComplete()){ alert("請先完成全部 115 題再分享結果。"); return; }
+  if(shareBusy) return;
+  shareBusy = true;
+  try{
+    const text = resultText();
+    if(!navigator.share){
+      copyTextFallback(text, "此裝置不支援分享面板");
+      return;
+    }
+    // 第一層：附圖卡分享
+    let files = null;
+    if(typeof File !== "undefined" && navigator.canShare){
+      try{
+        const blob = await new Promise(res=> buildResultCanvas().toBlob(res, "image/png"));
+        if(blob){
+          const f = new File([blob], "恩賜評量結果.png", { type: "image/png" });
+          if(navigator.canShare({ files: [f] })) files = [f];
+        }
+      }catch(e){}
+    }
+    if(files){
+      try{
+        await navigator.share({ files: files, title: "恩賜評量結果", text: text });
+        return;
+      }catch(e){
+        if(isShareCancel(e)) return;
+        // 附圖被平台拒絕 → 往下退純文字分享
+      }
+    }
+    // 第二層：純文字分享
+    try{
+      await navigator.share({ title: "恩賜評量結果", text: text });
+      return;
+    }catch(e){
+      if(isShareCancel(e)) return;
+    }
+    // 第三層：複製文字
+    copyTextFallback(text, "無法開啟系統分享面板");
+  }finally{
+    shareBusy = false;
+  }
+}
+
+/* ---------- 列印時展開全部恩賜 ---------- */
+let openStateBeforePrint = null;
+if(typeof window !== "undefined"){
+window.addEventListener("beforeprint", ()=>{
+  const cards = document.querySelectorAll("details.gift");
+  openStateBeforePrint = Array.from(cards).map(c => c.open);
+  cards.forEach(c => c.open = true);
+});
+window.addEventListener("afterprint", ()=>{
+  if(!openStateBeforePrint) return;
+  document.querySelectorAll("details.gift").forEach((c, i)=>{ c.open = openStateBeforePrint[i]; });
+  openStateBeforePrint = null;
+});
+
+}
+
+/* ---------- 鍵盤快速鍵 ---------- */
+if(typeof document !== "undefined"){
+document.addEventListener("keydown", (e)=>{
+  if(e.ctrlKey || e.metaKey || e.altKey) return;   // 別攔 Ctrl+0（縮放）、Alt+←（返回）等瀏覽器快速鍵
+  const quizActive = document.getElementById("scr-quiz").classList.contains("active");
+  if(!quizActive) return;
+  if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if(e.key === "4" || e.key === "2" || e.key === "1" || e.key === "0"){ pick(Number(e.key)); }
+  else if(e.key === "ArrowLeft"){ prevQ(); }
+  else if(e.key === "ArrowRight"){ nextQ(); }
+});
+}
+
+/* ---------- 啟動 ---------- */
+function boot(){
+  load();
+  try{                                   // 儲存能力探測：不可寫就把頁尾承諾換成警示
+    localStorage.setItem("__gift_probe__", "1");
+    localStorage.removeItem("__gift_probe__");
+  }catch(e){
+    const note = document.getElementById("storage-note");
+    if(note) note.textContent = "⚠ 這個瀏覽器無法自動儲存作答進度，請一次作答完畢、勿中途關閉。";
+  }
+  renderStart();
+}
+if(typeof document !== "undefined" && document.getElementById("scr-start")){
+  boot();
+}
+</script>
+</body>
+</html>
