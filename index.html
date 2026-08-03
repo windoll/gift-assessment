@@ -140,7 +140,13 @@
   /* ---------- 結果頁 ---------- */
   .result-head{text-align:center; margin:22px 0 6px;}
   .result-head h2{font-size:1.6rem; letter-spacing:.2em; text-indent:.2em; margin:0;}
-  .result-sub{text-align:center; color:var(--ink-soft); font-size:.9rem; margin-bottom:16px;}
+  .result-sub{text-align:center; color:var(--ink-soft); font-size:.9rem; margin-bottom:6px;}
+  .name-edit{text-align:center; margin:0 0 14px;}
+  .name-edit input{
+    font-size:.95rem; padding:8px 12px; width:12em; max-width:60vw;
+    border:1px solid var(--line); border-radius:10px; background:#fffdf8;
+    font-family:inherit; color:var(--ink); margin-right:8px;
+  }
   .rep-box{
     background:var(--gold-bg); border:1.5px solid #e7d9ac; border-radius:var(--radius);
     padding:20px 22px; margin:16px 0;
@@ -299,6 +305,13 @@
       <h2>恩賜評量結果</h2>
     </div>
     <p class="result-sub" id="result-sub"></p>
+    <div class="name-edit no-print">
+      <button type="button" class="btn secondary small" id="btn-edit-name" onclick="toggleNameEdit()">✏ 加上姓名</button>
+      <span id="name-edit-form" style="display:none">
+        <input id="inp-name2" type="text" maxlength="20" placeholder="輸入姓名">
+        <button type="button" class="btn small" onclick="applyNameEdit()">確定</button>
+      </span>
+    </div>
 
     <div class="rep-box">
       <h3>具有代表性的恩賜</h3>
@@ -768,6 +781,7 @@ function showResult(){
   const dateStr = d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
   document.getElementById("result-sub").textContent =
     (userName ? userName + "・" : "") + dateStr + "・共作答 115 題";
+  document.getElementById("btn-edit-name").textContent = userName ? "✏ 修改姓名" : "✏ 加上姓名";
 
   // 具有代表性的恩賜（前三名，同分同欄；全 0 分時給提示）
   const repBox = document.getElementById("rep-slots");
@@ -805,6 +819,29 @@ function showResult(){
   }).join("");
 
   show("scr-result");
+}
+
+/* ---------- 結果頁修改姓名 ---------- */
+function toggleNameEdit(){
+  const form = document.getElementById("name-edit-form");
+  const inp = document.getElementById("inp-name2");
+  document.getElementById("btn-edit-name").style.display = "none";
+  form.style.display = "";
+  inp.value = userName;
+  inp.focus();
+  if(!inp.dataset.bound){                       // Enter 直接套用（只綁一次）
+    inp.dataset.bound = "1";
+    inp.addEventListener("keydown", e=>{ if(e.key === "Enter") applyNameEdit(); });
+  }
+}
+function applyNameEdit(){
+  userName = document.getElementById("inp-name2").value.trim();
+  save();
+  const startInp = document.getElementById("inp-name");
+  if(startInp) startInp.value = userName;       // 同步回開始頁欄位
+  document.getElementById("name-edit-form").style.display = "none";
+  document.getElementById("btn-edit-name").style.display = "";
+  showResult();                                  // 重新渲染副標題與按鈕文字
 }
 
 /* ---------- 匯出圖片／分享結果 ---------- */
